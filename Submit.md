@@ -89,7 +89,7 @@ This lets her mother reveal the biography through an ordinary conversation, whil
 
 - **评估与转向**：实测确认 Google Flow 内置视频模型难以稳定产出纯正的 **Conservative RP**，且无法保证开场录音与现身对话为同一副声线。因此决定由 Flow 负责画面以及 Producer、Assistant、Liverpool 投稿者的原声，而女主角（Guest）的全部英语与印地语台词改由 **Google AI Studio (`Gemini 2.5 Pro Preview TTS`)** 独立生成。
 - **台词“上流英式词汇（U-English）”微调**：为让英语专业观众在开场更敏锐地捕捉到古典英国庄园意象（同时保持她富裕印度移民家庭真实经历的合理性），将开场花园记忆中的部分词汇升级为典型 U-English 表达：`Mum` → **`Mummy`**，`opened the windows` → **`would open the French windows`**，`garden ran down` → **`lawn sloped down`**，`got cold` → **`grew cold`**。
-- **音色与音位级迭代**：经多轮试听（排除偏老的 `Gacrux` / `Vindemiatrix` 与略显发尖的 `Despina`），最终锁定圆润、约 30 岁质感的 **`Sulafat`** 音色，将 `Temperature` 降至 **`0.7`**，`Accent` 设为 **`British (RP)`**，并在 Audio Profile 中写明音位级规则（严格 non-rhotic 弱化词尾 `r`、经典保守派 RP 元音 `/ɔː/` `/ɒ/` `/əʊ/`、年轻伊丽莎白女王风格），生成 Clip 1、Clip 6 与 Clip 8 英语台词。随后保持**完全同一 `Sulafat` 音色**（`Accent` 切回 `Neutral` 并放慢语速）生成印地语电话台词，确保她在双语切换前后英语口音零漂移。
+- **音色与音位**：经多轮试听（排除偏老的 `Gacrux` / `Vindemiatrix` 与略显发尖的 `Despina`），最终锁定圆润、约 30 岁质感的 **`Sulafat`** 音色，将 `Temperature` 降至 **`0.7`**，`Accent` 设为 **`British (RP)`**，并在 Audio Profile 中写明音位级规则（严格 non-rhotic 弱化词尾 `r`、经典保守派 RP 元音 `/ɔː/` `/ɒ/` `/əʊ/`、年轻伊丽莎白女王风格），生成 Clip 1、Clip 6 与 Clip 8 英语台词。随后保持**完全同一 `Sulafat` 音色**（`Accent` 切回 `Neutral` 并放慢语速）生成印地语电话台词，确保她在双语切换前后英语口音零漂移。
 - **分场景声学滤波（Python DSP）**：用本地 Python 脚本对同一声源做三档声场区分，使后期配音与实拍画面融为一体：
   - Scene 1 / Scene 2 开场与回放（`_radio.wav`）：`240–5,200 Hz` 带通与中频微提，模拟桌面监听音箱播放感；
   - Scene 3 现场对话与印地语电话（`_studio.wav`）：`130–7,200 Hz` 饱满人声加小型录播室早期反射声，贴合 Flow 现场人声；
@@ -97,7 +97,7 @@ This lets her mother reveal the biography through an ordinary conversation, whil
 
 ### 4. 本地后期剪辑、视觉包装与全片字幕（Python + FFmpeg / Pillow / libass）
 
-- **精准音画对齐与节奏剪辑**：通过分析各段视频的音频波形与关键帧（包括检测 Clip 9 中 `ON AIR` 红灯在 `4.45s` 亮起的瞬间），统一将全部片段以 Lanczos 升至 `1280×720`（24 fps），对 Clip 1、5、6、8 进行轻微无损变速对齐并无缝换入 Guest 精修音轨，同时保留 Flow 原片中的 Producer、Assistant 与 Liverpool 投稿者原声。
+- **音画对齐与节奏剪辑**：通过分析各段视频的音频波形与关键帧（包括检测 Clip 9 中 `ON AIR` 红灯在 `4.45s` 亮起的瞬间），统一将全部片段以 Lanczos 升至 `1280×720`（24 fps），对 Clip 1、5、6、8 进行轻微无损变速对齐并无缝换入 Guest 精修音轨，同时保留 Flow 原片中的 Producer、Assistant 与 Liverpool 投稿者原声。
 - **章节过渡卡与结尾设计**：为解决“听投稿 → 下午排播 → 次日嘉宾到场”的线性时间跳跃，在 `v2` 中插入了 3 张英式古典庄园风章节卡（深墨绿石板灰柔和暗角、极细香槟金双框、英国经典衬线体 **`Baskerville Old Face`** 主标题配 **`Garamond Italic`** 副标题），刻意**将纯黑色（`#000000`）留给片尾反问卡**。Clip 9 中 `ON AIR` 红灯亮起并停留约 1.2 秒后硬切纯黑，画面呈现 *“What did you think you knew when you heard the voice?”*，同时响起直播开麦版的首句花园记忆，形成强烈首尾闭环。
 - **全片逐字核校字幕（v3 定稿）**：通过逐句核听 `v2` 整条音轨，核对每个实际说出的单词（并顺手修复了 Clip 5 尾音与 Clip 6 换气处的微小截断），最终烧录 25 条电影级英文字幕（未露脸的电台录音以*斜体*区分，现场对话用正体，印地语标注 `[In Hindi]`），输出最终版 [`The_Days_We_Remember_v3.mp4`](./The_Days_We_Remember_v3.mp4)（总长 **121.5 秒**）及外挂字幕 [`The_Days_We_Remember_v3.srt`](./The_Days_We_Remember_v3.srt)。
 
